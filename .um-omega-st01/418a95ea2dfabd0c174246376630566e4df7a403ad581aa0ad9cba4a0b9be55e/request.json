@@ -1,0 +1,15 @@
+{
+  "request_id": "418a95ea2dfabd0c174246376630566e4df7a403ad581aa0ad9cba4a0b9be55e",
+  "path": "zpmg-smoke/zero-prompt.mp3",
+  "canonical_sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+  "original_sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+  "seed": 10120139690048196779,
+  "plan": {
+    "kind": "mp3",
+    "scope": "blocked_no_authorized_sound_generator"
+  },
+  "status": "BLOCKED_SOUND_UNAVAILABLE",
+  "test_only": true,
+  "automatic_remote_write": false,
+  "retry_limit": 0
+}
