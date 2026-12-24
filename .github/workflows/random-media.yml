@@ -1,21 +1,29 @@
-name: UM-Omega bounded media test
+name: UM-Omega ZPMG ST01 bounded verification (no remote write)
 on:
   push:
     branches: [um-omega-st01]
-    paths: ['engine/random_media.py', '.github/workflows/random-media.yml']
+    paths: ['engine/zpmg.py', 'tests/test_zpmg.py', '.github/workflows/random-media.yml']
 permissions:
-  contents: write
+  contents: read
+concurrency:
+  group: um-omega-st01-verification
+  cancel-in-progress: true
 jobs:
-  render:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: python3 engine/random_media.py mp3
-      - run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add generated/
-          git commit -m "Archive verified random media test"
-          git push origin HEAD:um-omega-st01
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify marker acceptance and blocked music path
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -m unittest discover -s tests -v
+          mkdir -p "$RUNNER_TEMP/zpmg/core" "$RUNNER_TEMP/zpmg/zpmg-smoke"
+          cp core/G-Omega.sh "$RUNNER_TEMP/zpmg/core/"
+          cp core/G-Omega.sh "$RUNNER_TEMP/zpmg/zpmg-smoke/zero-prompt.mp3"
+          python3 engine/zpmg.py mp3 zpmg-smoke/zero-prompt.mp3 --root "$RUNNER_TEMP/zpmg" --test-write > "$RUNNER_TEMP/record.json"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["status"]=="BLOCKED_SOUND_UNAVAILABLE"; print(d["status"])' "$RUNNER_TEMP/record.json"
+          cmp core/G-Omega.sh "$RUNNER_TEMP/zpmg/zpmg-smoke/zero-prompt.mp3"
