@@ -1,0 +1,17 @@
+{
+  "request_id": "ac9b6006a7e528759cdaec6f192b1049513fc9dfc9d149b4cd51bbdd2ad2880b",
+  "path": "zpmg-smoke/event-created.mp3",
+  "canonical_sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+  "original_sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+  "seed": 46626529753129547,
+  "plan": {
+    "kind": "mp3",
+    "scope": "blocked_no_authorized_sound_generator"
+  },
+  "status": "BLOCKED_SOUND_UNAVAILABLE",
+  "test_only": true,
+  "automatic_remote_write": false,
+  "retry_limit": 0,
+  "event_head": "65b77706860bd48a218c6dcc25b052ac6b8f6c9f",
+  "remote_write_performed": false
+}

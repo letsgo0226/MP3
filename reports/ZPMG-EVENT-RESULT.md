@@ -1,0 +1,3 @@
+# Actual research-branch file-create event
+
+CI run 51681884178 succeeded, detected the actual newly committed event-created.mp3 exact marker and printed the recorded test result. All 20 unit tests passed. The marker remains the original G input because the actual event workflow is read-only; output for MP4 existed only in its disposable test environment. The separate zero-prompt smoke file is still the archived exact G marker, blocked on Sound. No autonomous remote writer or formal activation; no claim of complete music/film or cross-run exactly-once. The JSON preserves the observed seed and measured result, not a separate playable artifact.
