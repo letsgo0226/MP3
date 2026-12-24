@@ -1,0 +1,21 @@
+name: M Omega immutable core and audio audit tests
+on:
+  push:
+    branches: [m-omega-st01]
+permissions:
+  contents: read
+concurrency:
+  group: m-omega-st01-verification
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify immutable core
+        run: python3 -I tests/verify_core.py
+      - name: Verify technical audit logic (no audio generation)
+        run: python3 -I -m unittest discover -s tests -v

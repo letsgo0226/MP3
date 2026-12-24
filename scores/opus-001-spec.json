@@ -1,0 +1,18 @@
+{
+  "title": "Cosmic Love · Canon Ω",
+  "opus": "001",
+  "target_duration_seconds": 900,
+  "key": "D Major",
+  "tempo_bpm": 72,
+  "instrumentation": ["Piano", "Strings", "Harp"],
+  "requested_form": "Original Canon",
+  "target_mp3_bitrate_bps": 320000,
+  "target_wav_sample_rate_hz": 48000,
+  "target_wav_bits": 24,
+  "status": "UNGENERATED",
+  "audio": null,
+  "midi": null,
+  "musicxml": null,
+  "artistic_review": null,
+  "release_authorized": false
+}
