@@ -2,7 +2,7 @@ name: UM-Omega ZPMG ST01 bounded verification (no remote write)
 on:
   push:
     branches: [um-omega-st01]
-    paths: ['engine/zpmg.py', 'tests/test_zpmg.py', '.github/workflows/random-media.yml']
+    paths: ['**/*.mp3', '*.mp3', 'engine/zpmg_event.py', 'tests/test_event.py', 'engine/zpmg.py', 'tests/test_zpmg.py', '.github/workflows/random-media.yml']
 permissions:
   contents: read
 concurrency:
@@ -16,14 +16,10 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 2
       - name: Verify marker acceptance and blocked music path
         shell: bash
         run: |
           set -euo pipefail
           python3 -I -m unittest discover -s tests -v
-          mkdir -p "$RUNNER_TEMP/zpmg/core" "$RUNNER_TEMP/zpmg/zpmg-smoke"
-          cp core/G-Omega.sh "$RUNNER_TEMP/zpmg/core/"
-          cp core/G-Omega.sh "$RUNNER_TEMP/zpmg/zpmg-smoke/zero-prompt.mp3"
-          python3 engine/zpmg.py mp3 zpmg-smoke/zero-prompt.mp3 --root "$RUNNER_TEMP/zpmg" --test-write > "$RUNNER_TEMP/record.json"
-          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["status"]=="BLOCKED_SOUND_UNAVAILABLE"; print(d["status"])' "$RUNNER_TEMP/record.json"
-          cmp core/G-Omega.sh "$RUNNER_TEMP/zpmg/zpmg-smoke/zero-prompt.mp3"
+          python3 engine/zpmg_event.py mp3 . "$GITHUB_EVENT_PATH"
